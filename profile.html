@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}My Profile{% endblock %}
+{% block content %}
+<div class="card p-4" style="max-width: 400px; margin: 2rem auto;">
+  <h2 class="text-center">My Profile</h2>
+  <form method="POST">
+    <div class="mb-3">
+      <label>Username</label>
+      <input type="text" name="username" class="form-control" value="{{ user.username }}">
+    </div>
+    <div class="mb-3">
+      <label>New Password (leave blank to keep)</label>
+      <input type="password" name="password" class="form-control" placeholder="New password">
+    </div>
+    <div class="d-grid gap-2">
+      <button type="submit" class="btn btn-success">Update Profile</button>
+      <a href="/welcome" class="btn btn-secondary">Cancel</a>
+    </div>
+  </form>
+
+  <hr>
+  <form method="POST" action="{{ url_for('main.delete_account') }}" class="text-center">
+    <button type="submit" class="btn btn-danger btn-sm" onclick="return confirm('Delete your account forever?')">Delete Account</button>
+  </form>
+</div>
+{% endblock %}

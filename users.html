@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}All Users{% endblock %}
+{% block content %}
+<div class="text-center card p-5">
+  <h1>All Registered Users</h1>
+  <div class="list-group mt-4">
+    {% for u in users %}
+      <div class="list-group-item d-flex justify-content-between">
+        <span><strong>{{ u.username }}</strong> (ID: {{ u.id }})</span>
+        {% if u.id == current_user.id %}
+          <span class="badge bg-success">You</span>
+        {% endif %}
+      </div>
+    {% else %}
+      <p class="text-muted">No users found.</p>
+    {% endfor %}
+  </div>
+  <a href="/welcome" class="btn btn-primary mt-3">Back</a>
+</div>
+{% endblock %}
